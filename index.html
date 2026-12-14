@@ -290,8 +290,20 @@
     body.habit-focus-mode #habit-focus-banner {
       display: flex !important;
     }
+    html.dark-mode #tk-sos-modal > div,
+    html.dark-mode #tk-post-slip-modal > div {
+      background-color: #1E1A16 !important;
+      color: #F3EDE0 !important;
+    }
+    html.dark-mode .tk-myth-card,
+    html.dark-mode #sos-avrt-counter-box,
+    html.dark-mode #sos-flash-prayer-box {
+      background-color: #26211B !important;
+      color: #F3EDE0 !important;
+      border-color: #524638 !important;
+    }
     @media print {
-      header, nav, #pwa-update-banner, #btn-pwa-install { display: none !important; }
+      header, nav, #pwa-update-banner, #btn-pwa-install, #btn-open-sos-modal { display: none !important; }
     }
   </style>
 </head>
@@ -349,6 +361,7 @@
         <span id="pwa-offline-pill" class="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold rounded border border-[#C9B99B] bg-[#F3EDE0] text-[#2D6A4F]" title="Status offline do PWA">
           ● Web PWA
         </span>
+        <button id="btn-open-sos-modal" type="button" class="px-2.5 py-1 text-xs font-bold rounded bg-[#B83B2A] text-white hover:bg-[#962D1F] transition shadow-sm" title="Abrir Modo Crise SOS (AVRT + Quebra Física + Oração 5s)">🚨 SOS</button>
         <button id="btn-pwa-install" type="button" class="hidden px-2.5 py-1 text-xs font-bold rounded bg-[#2D6A4F] text-white hover:bg-[#23533D] transition shadow-sm" title="Instalar Olho Focado como aplicativo">
           📲 Instalar
         </button>
@@ -420,7 +433,7 @@
     <section id="tab-home" class="tab-panel space-y-4">
 
       <!-- Card 1: Total de Dias Limpos e Proporção de Vitórias -->
-      <div class="ivory-card streak-pressure-block streak-pressure-block p-4">
+      <div class="ivory-card p-4">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div class="md:col-span-5 text-center md:text-left border-b md:border-b-0 md:border-r border-[#E2D9C5] pb-3 md:pb-0 md:pr-4">
             <span class="text-[10px] font-bold uppercase tracking-widest text-[#7A5C32] block">
@@ -462,7 +475,7 @@
               </div>
             </div>
 
-            <div class="space-y-1">
+            <div class="space-y-1 streak-pressure-block">
               <div class="flex justify-between text-[11px] font-medium text-[#5A5246]">
                 <span id="victory-bar-label">Proporção de Vitórias</span>
                 <span id="surfing-today-badge" class="font-semibold text-[#B57D14]">Surfing: 0m</span>
@@ -556,6 +569,14 @@
               </div>
             </div>
 
+                        <div class="parchment-panel p-2.5 space-y-1.5 border border-[#C9B99B]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-[#2D6A4F]">✦ Minha Grande Decisão (Sou Não-Usuário)</span>
+                <button id="btn-save-great-decision" type="button" class="text-[10px] px-2 py-0.5 rounded bg-[#2D6A4F] text-white font-bold">Salvar</button>
+              </div>
+              <textarea id="input-great-decision" rows="2" class="w-full rounded border border-[#C9B99B] bg-[#FFFDF9] p-1.5 text-[11px] text-[#231F1A]" placeholder="Por que eu decidi não usar mais pornografia..."></textarea>
+            </div>
+
             <div class="flex items-center justify-between gap-2 pt-0.5">
               <span id="commitment-status-text" class="text-[11px] text-[#5A5246] italic">
                 Pendente hoje.
@@ -612,6 +633,39 @@
               <span>✕ Dia Perdido (Registrar Recaída)</span>
               <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">Não zera total</span>
             </button>
+
+            <!-- Toolkit v4.1: Ondas Vencidas, Zero Olhadas, Modo Baixo Ânimo & SOS/Pós-Tropeço -->
+            <div class="parchment-panel p-2.5 space-y-2 border border-[#C9B99B] text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-bold text-[#231F1A] block">🌊 Ondas Vencidas</span>
+                  <span class="text-[10px] text-[#5A5246]">Hoje: <strong id="tk-waves-today">0</strong> · Total: <strong id="tk-waves-total">0</strong></span>
+                </div>
+                <button id="btn-tk-add-wave" type="button" class="px-2.5 py-1.5 rounded bg-[#1E4E8C] text-white text-[11px] font-bold hover:bg-[#163B6B] transition shadow-sm">
+                  +1 Venci uma Onda
+                </button>
+              </div>
+
+              <label class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#E2D9C5] cursor-pointer">
+                <span class="text-[11px] font-semibold text-[#231F1A]">👁 Regra Zero Olhadas (Sem Substitutos)</span>
+                <input id="chk-zero-peeks-day" type="checkbox" class="w-4 h-4 accent-[#2D6A4F] rounded" />
+              </label>
+
+              <label class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#E2D9C5] cursor-pointer">
+                <span class="text-[11px] font-semibold text-[#231F1A]">🌙 Modo Baixo Ânimo (Rotina Mínima)</span>
+                <input id="chk-low-mood-mode" type="checkbox" class="w-4 h-4 accent-[#7A5C32] rounded" />
+              </label>
+              <p id="low-mood-status-hint" class="text-[10px] text-[#5A5246] leading-snug"></p>
+
+              <div class="grid grid-cols-2 gap-1.5 pt-1">
+                <button id="btn-open-sos-home" type="button" class="py-1.5 px-2 rounded bg-[#B83B2A] text-white text-[11px] font-bold hover:bg-[#962D1F] transition">
+                  🚨 Modo Crise SOS
+                </button>
+                <button id="btn-open-post-slip" type="button" class="py-1.5 px-2 rounded border border-[#7A5C32] bg-[#FFFDF9] text-[#7A5246] text-[11px] font-bold hover:bg-[#EFE9DC] transition">
+                  🛟 Pós-Tropeço
+                </button>
+              </div>
+            </div>
           </div>
 
           <div id="yellow-warning-box" class="hidden rounded-lg bg-[#EAF3EE] border border-[#5E8C72] p-2.5 text-[11px] text-[#16291E] flex items-center justify-between gap-2">
@@ -865,6 +919,23 @@
                   ✓ Concluir Ciclo Realizado
                 </button>
               </div>
+              <div class="mt-2 p-2.5 rounded-lg bg-[#F3EDE0] border border-[#C9B99B] text-left space-y-2 text-[11px]">
+                <div class="font-bold text-[#231F1A]">📊 Medidor da Onda (Intensidade 1 a 10):</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="block">
+                    <span class="text-[#5A5246]">Antes: <strong id="lbl-surf-before">7/10</strong></span>
+                    <input id="rng-surf-before" type="range" min="1" max="10" value="7" class="w-full accent-[#B83B2A]" />
+                  </label>
+                  <label class="block">
+                    <span class="text-[#5A5246]">Depois: <strong id="lbl-surf-after">2/10</strong></span>
+                    <input id="rng-surf-after" type="range" min="1" max="10" value="2" class="w-full accent-[#2D6A4F]" />
+                  </label>
+                </div>
+                <button id="btn-calc-surf-drop" type="button" class="w-full py-1.5 rounded bg-[#2D6A4F] text-white font-bold hover:bg-[#23533D] transition">
+                  ✓ Registrar Queda da Onda (+1 Onda Vencida)
+                </button>
+                <div id="surf-drop-result" class="hidden p-1.5 rounded bg-[#EAF3EE] text-[#16291E] font-semibold"></div>
+              </div>
             </div>
           </div>
 
@@ -980,6 +1051,11 @@
           </button>
         </div>
 
+                <div class="parchment-panel p-2.5 space-y-1.5 border border-[#C9B99B]">
+          <span class="text-[11px] font-bold text-[#1E4E8C] block">⚡ RPD Rápido / ABCDE (Toque na crença para preencher em 1 min):</span>
+          <div id="tk-rpd-presets-box" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           <div>
             <label for="rpd-situacao" class="block font-bold text-[#231F1A] mb-1">
@@ -1060,6 +1136,38 @@
 
           <div id="halt-decompression-tip" class="parchment-panel px-3 py-2 text-[11px] text-[#5A5246] leading-snug">
             <strong>Descanso sem tela sugerido:</strong> Leitura física com luz amena, 5 min de respiração 4-4 de olhos fechados ou preparar o ambiente para o sono.
+          </div>
+
+                    <div class="parchment-panel p-3 space-y-2 border border-[#C9B99B] text-xs">
+            <div class="font-bold text-[#231F1A]">📍 Mapa de Gatilhos e Horários Críticos (3 Cliques):</div>
+            <div class="space-y-1.5 text-[11px]">
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="font-semibold text-[#5A5246] mr-1">Hora:</span>
+                <button type="button" data-val="Manhã" class="tk-trg-hour px-2 py-0.5 rounded border border-[#C9B99B] bg-[#FFFDF9]">Manhã</button>
+                <button type="button" data-val="12h–15h" class="tk-trg-hour px-2 py-0.5 rounded border border-[#C9B99B] bg-[#FFFDF9]">12h–15h</button>
+                <button type="button" data-val="15h–18h" class="tk-trg-hour px-2 py-0.5 rounded border border-[#2D6A4F] bg-[#2D6A4F] text-white">15h–18h</button>
+                <button type="button" data-val="Noite" class="tk-trg-hour px-2 py-0.5 rounded border border-[#C9B99B] bg-[#FFFDF9]">Noite</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="font-semibold text-[#5A5246] mr-1">Local:</span>
+                <button type="button" data-val="Trabalho (PC)" class="tk-trg-place px-2 py-0.5 rounded border border-[#2D6A4F] bg-[#2D6A4F] text-white">Trabalho (PC)</button>
+                <button type="button" data-val="Casa" class="tk-trg-place px-2 py-0.5 rounded border border-[#C9B99B] bg-[#FFFDF9]">Casa</button>
+                <button type="button" data-val="Banheiro/Rua" class="tk-trg-place px-2 py-0.5 rounded border border-[#C9B99B] bg-[#FFFDF9]">Banheiro/Rua</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="font-semibold text-[#5A5246] mr-1">Estado:</span>
+                <button type="button" data-val="Tédio" class="tk-trg-state px-2 py-0.5 rounded border border-[#2D6A4F] bg-[#2D6A4F] text-white">Tédio</button>
+                <button type="button" data-val="Cansaço" class="tk-trg-state px-2 py-0.5 rounded border border-[#C9B99B] bg-[#FFFDF9]">Cansaço</button>
+                <button type="button" data-val="Estresse" class="tk-trg-state px-2 py-0.5 rounded border border-[#C9B99B] bg-[#FFFDF9]">Estresse</button>
+                <button type="button" data-val="Solidão" class="tk-trg-state px-2 py-0.5 rounded border border-[#C9B99B] bg-[#FFFDF9]">Solidão</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button id="btn-tk-save-trigger" type="button" class="px-3 py-1 rounded bg-[#1E4E8C] text-white text-[11px] font-bold hover:bg-[#163B6B] transition">
+                + Mapear Gatilho no Diário
+              </button>
+              <div id="tk-trigger-summary"></div>
+            </div>
           </div>
 
           <textarea id="textarea-journal-note" rows="3" class="w-full rounded border border-[#C9B99B] bg-[#FFFDF9] px-2.5 py-1.5 text-xs sm:text-sm text-[#231F1A]" placeholder="Escreva sua reflexão do dia, observações do Surfing ou síntese do texto bíblico..."></textarea>
@@ -1283,7 +1391,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D9C5] pb-2">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-widest text-[#2D6A4F] block">
-              🔒 Modo Blindado 100% Offline · Sem Acesso a Navegador ou YouTube
+              🎵 Player Offline de Cânticos e Áudios (100% Local)
             </span>
             <h2 class="font-serif-noble text-2xl font-bold text-[#231F1A]">
               Player Local de Cânticos e Áudios Espirituais
@@ -1476,6 +1584,77 @@
             </button>
           </div>
           <div id="quiz-feedback" class="hidden p-2.5 rounded text-xs"></div>
+        </div>
+      </div>
+          <!-- MÓDULOS DE DESPROGRAMAÇÃO MENTAL, VERSÍCULOS DE COMBATE & BLINDAGEM DO AMBIENTE -->
+      <div class="ivory-card p-4 space-y-3">
+        <div class="border-b border-[#E2D9C5] pb-2">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#7A5C32] block">Cap. 10 Easy Peasy · Desmonte da Ilusão</span>
+          <h2 class="font-serif-noble text-2xl font-bold text-[#231F1A]">Vantagens de Ser Usuário vs. Vantagens de Ser Livre</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="parchment-panel p-3 space-y-2 border border-[#E8C5BF]">
+            <h3 class="text-xs font-bold text-[#B83B2A] uppercase">Vantagens de Ser Usuário</h3>
+            <ul id="cap10-user-list" class="space-y-1.5"></ul>
+          </div>
+          <div class="parchment-panel p-3 space-y-2 border border-[#B7D7C5]">
+            <h3 class="text-xs font-bold text-[#2D6A4F] uppercase">Vantagens de Ser Livre</h3>
+            <ul id="cap10-free-list" class="space-y-1.5"></ul>
+            <div class="flex gap-1.5 pt-1">
+              <input id="input-cap10-free" type="text" placeholder="Adicionar ganho pessoal..." class="flex-1 text-xs rounded border border-[#C9B99B] bg-[#FFFDF9] px-2 py-1" />
+              <button id="btn-cap10-add-free" type="button" class="px-2.5 py-1 rounded bg-[#2D6A4F] text-white text-xs font-bold">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ivory-card p-4 space-y-3">
+        <div class="border-b border-[#E2D9C5] pb-2">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#1E4E8C] block">Neurociência + Princípios Bíblicos</span>
+          <h2 class="font-serif-noble text-2xl font-bold text-[#231F1A]">Detector de Mitos (Toque para Virar)</h2>
+        </div>
+        <div id="tk-myths-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <div class="ivory-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D9C5] pb-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#7A5C32] block">Espada do Espírito · Filtro por Estado</span>
+            <h2 class="font-serif-noble text-2xl font-bold text-[#231F1A]">Biblioteca de Versículos de Combate</h2>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            <button type="button" data-vfilter="all" class="tk-verse-filter-btn px-2.5 py-1 rounded text-xs font-semibold border border-[#231F1A] bg-[#231F1A] text-[#FAF6EE]">Todos</button>
+            <button type="button" data-vfilter="fissura" class="tk-verse-filter-btn px-2.5 py-1 rounded text-xs font-semibold border border-[#C9B99B] bg-[#FFFDF9] text-[#5A5246]">Fissura Forte</button>
+            <button type="button" data-vfilter="tedio" class="tk-verse-filter-btn px-2.5 py-1 rounded text-xs font-semibold border border-[#C9B99B] bg-[#FFFDF9] text-[#5A5246]">Tédio</button>
+            <button type="button" data-vfilter="desanimo" class="tk-verse-filter-btn px-2.5 py-1 rounded text-xs font-semibold border border-[#C9B99B] bg-[#FFFDF9] text-[#5A5246]">Desânimo</button>
+            <button type="button" data-vfilter="pos_queda" class="tk-verse-filter-btn px-2.5 py-1 rounded text-xs font-semibold border border-[#C9B99B] bg-[#FFFDF9] text-[#5A5246]">Pós-Queda</button>
+          </div>
+        </div>
+        <div id="tk-combat-verses-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <div class="ivory-card p-4 space-y-2.5">
+        <div class="border-b border-[#E2D9C5] pb-2">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#2D6A4F] block">Mateus 5:29-30 · Provérbios 22:3</span>
+          <h2 class="font-serif-noble text-2xl font-bold text-[#231F1A]">Blindagem do Ambiente (“Arrancar o Olho”)</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <label class="parchment-panel p-2.5 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" data-env-key="notebook_empresa" class="tk-env-chk w-4 h-4 accent-[#2D6A4F]" />
+            <span>Notebook do trabalho fica na empresa (nunca vai pra casa à toa)</span>
+          </label>
+          <label class="parchment-panel p-2.5 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" data-env-key="dns_roteador" class="tk-env-chk w-4 h-4 accent-[#2D6A4F]" />
+            <span>DNS Família ativo no roteador de casa (CleanBrowsing)</span>
+          </label>
+          <label class="parchment-panel p-2.5 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" data-env-key="fim_de_tarde_livro" class="tk-env-chk w-4 h-4 accent-[#2D6A4F]" />
+            <span>Fim de tarde ocioso: fechar tela e ir para livro/tarefa manual</span>
+          </label>
+          <label class="parchment-panel p-2.5 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" data-env-key="sem_celular_banheiro" class="tk-env-chk w-4 h-4 accent-[#2D6A4F]" />
+            <span>Regra Zero Telas no banheiro / quarto de madrugada</span>
+          </label>
         </div>
       </div>
     </section>
@@ -1718,7 +1897,7 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
         </svg>
-        <span class="sr-only">4. Notificações &amp; Widget</span>
+        <span class="sr-only">4. Lembretes &amp; Mês</span>
       </button>
 
       <!-- 5. Caderno -->
@@ -3509,11 +3688,14 @@
 
     function downloadStateAsJson(statePayload, filename) {
       const fname = filename || ('olho_focado_backup_' + formatDateISO(new Date()) + '.json');
+      let tkSnapshot = null;
+      try { tkSnapshot = JSON.parse(localStorage.getItem('olho_focado_toolkit_v41') || 'null'); } catch (e) {}
       const exportBundle = {
         app: 'Olho Focado',
-        version: '1.4.0',
+        version: '4.1.0-pwa',
         exportedAt: new Date().toISOString(),
-        state: statePayload || appState
+        state: statePayload || appState,
+        toolkit: tkSnapshot
       };
       const jsonStr = JSON.stringify(exportBundle, null, 2);
       deliverFileNativeOrBrowser(fname, jsonStr, 'application/json', 'Backup (' + fname + ')');
@@ -4358,6 +4540,12 @@
       window.restoreFromJsonString = function(rawJsonStr) {
         try {
           const parsed = JSON.parse(rawJsonStr);
+          if (parsed && parsed.toolkit && typeof parsed.toolkit === 'object') {
+            try {
+              localStorage.setItem('olho_focado_toolkit_v41', JSON.stringify(parsed.toolkit));
+              if (typeof window.refreshOlhoFocadoToolkit === 'function') window.refreshOlhoFocadoToolkit();
+            } catch (e) {}
+          }
           let restoredState = parsed;
           if (parsed && parsed.state && typeof parsed.state === 'object') {
             restoredState = parsed.state;
@@ -4784,6 +4972,121 @@
     });
   </script>
 
+  <!-- MODAL SOS (AVRT + MONSTRO PEQUENO/GRANDE + 60s + ORAÇÃO 5s + DAQUI A 30 MIN + CAP 10) -->
+  <div id="tk-sos-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-[#FAF6EE] border-2 border-[#B83B2A] rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 border-b border-[#E2D9C5] pb-2.5">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#B83B2A] block">Intervenção Imediata · AVRT + Ação Física</span>
+          <h2 class="font-serif-noble text-2xl font-bold text-[#231F1A]">🚨 Modo Crise SOS</h2>
+        </div>
+        <button id="btn-close-sos-modal" type="button" class="px-3 py-1 rounded border border-[#C9B99B] bg-[#FFFDF9] text-xs font-bold text-[#231F1A]">✕ Fechar</button>
+      </div>
+
+      <div class="parchment-panel p-3 space-y-2 border border-[#C9B99B]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#231F1A]">⏱ Quebra Física (Regra dos 60 Segundos):</span>
+          <button id="btn-sos-flash-prayer" type="button" class="px-2.5 py-1 rounded bg-[#7A5C32] text-white text-[11px] font-bold hover:bg-[#5F4624]">
+            🙏 Oração Relâmpago (5s)
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[11px]">
+          <label class="flex items-center gap-1.5 bg-[#FFFDF9] p-2 rounded border border-[#E2D9C5] cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 accent-[#2D6A4F]" /> <span>1. Levantei da cadeira</span>
+          </label>
+          <label class="flex items-center gap-1.5 bg-[#FFFDF9] p-2 rounded border border-[#E2D9C5] cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 accent-[#2D6A4F]" /> <span>2. Lavei rosto / água</span>
+          </label>
+          <label class="flex items-center gap-1.5 bg-[#FFFDF9] p-2 rounded border border-[#E2D9C5] cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 accent-[#2D6A4F]" /> <span>3. Oração de 5s</span>
+          </label>
+        </div>
+        <div id="sos-flash-prayer-box" class="hidden p-2.5 rounded bg-[#FFFDF9] border border-[#7A5C32] text-xs text-[#231F1A] italic leading-relaxed">
+          “Jeová, desvia meus olhos do que não presta e segura minhas mãos agora. Não quero essa mentira — dá-me lucidez pelos próximos 15 minutos.” (Neemias 2:4 · Mateus 14:30 · Salmo 119:37)
+        </div>
+      </div>
+
+      <div class="parchment-panel p-3 space-y-2 border border-[#E8C5BF]">
+        <div class="text-xs font-bold text-[#B83B2A]">🗣 Flagrei a “Voz do Vício” — Qual desculpa está tocando agora?</div>
+        <div id="sos-avrt-tags" class="flex flex-wrap gap-1.5"></div>
+        <div id="sos-avrt-counter-box" class="hidden p-2.5 rounded bg-[#FFFDF9] border border-[#B83B2A]"></div>
+      </div>
+
+      <div class="parchment-panel p-3 space-y-2 border border-[#C9B99B]">
+        <div class="text-xs font-bold text-[#231F1A]">🔍 O que está falando agora?</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" data-monster="small" class="btn-sos-monster py-2 px-2.5 rounded border border-[#1E4E8C] bg-[#FFFDF9] text-left text-[11px] font-bold text-[#1E4E8C] hover:bg-[#1E4E8C] hover:text-white transition">
+            🌊 Só desconforto físico passando (Monstro Pequeno)
+          </button>
+          <button type="button" data-monster="big" class="btn-sos-monster py-2 px-2.5 rounded border border-[#7A5C32] bg-[#FFFDF9] text-left text-[11px] font-bold text-[#7A5C32] hover:bg-[#7A5C32] hover:text-white transition">
+            🧠 Mentira de que vou perder algo bom (Monstro Grande)
+          </button>
+        </div>
+        <div id="sos-monster-response" class="hidden p-2 rounded bg-[#EAF3EE] text-[#16291E] text-[11px] font-semibold leading-relaxed"></div>
+      </div>
+
+      <details class="parchment-panel p-3 border border-[#C9B99B]">
+        <summary class="text-xs font-bold text-[#231F1A] cursor-pointer">🎬 Rodar o Filme até o Final: “Daqui a 30 minutos...”</summary>
+        <div class="mt-2 space-y-1.5">
+          <textarea id="input-sos-after30" rows="2" class="w-full rounded border border-[#C9B99B] bg-[#FFFDF9] p-2 text-xs text-[#231F1A]"></textarea>
+          <button id="btn-save-sos-after30" type="button" class="px-2.5 py-1 rounded bg-[#231F1A] text-[#FAF6EE] text-[11px] font-bold">Salvar Minha Nota</button>
+        </div>
+      </details>
+
+      <details class="parchment-panel p-3 border border-[#C9B99B]">
+        <summary class="text-xs font-bold text-[#2D6A4F] cursor-pointer">⚖ Tabela Rápida: Vantagens de Ser Usuário vs. Ser Livre (Cap. 10)</summary>
+        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <ul id="sos-cap10-user-list" class="space-y-1"></ul>
+          <ul id="sos-cap10-free-list" class="space-y-1"></ul>
+        </div>
+      </details>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+        <button id="btn-sos-go-surfing" type="button" class="py-2.5 px-3 rounded-lg bg-[#1E4E8C] text-white text-xs font-bold hover:bg-[#163B6B] transition">
+          🌊 Ir Surfar a Onda Agora (10–15 min)
+        </button>
+        <button id="btn-sos-wave-won" type="button" class="py-2.5 px-3 rounded-lg bg-[#2D6A4F] text-white text-xs font-bold hover:bg-[#23533D] transition">
+          🏆 Onda Passou — Registrar +1 Onda Vencida
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MODO PÓS-TROPEÇO (ANTI-CASCATA) -->
+  <div id="tk-post-slip-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-[#FAF6EE] border-2 border-[#7A5C32] rounded-2xl max-w-lg w-full p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 border-b border-[#E2D9C5] pb-2">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#7A5C32] block">Aceitação Incondicional · Anti-Cascata</span>
+          <h2 class="font-serif-noble text-2xl font-bold text-[#231F1A]">🛟 Modo Pós-Tropeço</h2>
+        </div>
+        <button id="btn-close-post-slip" type="button" class="px-2.5 py-1 rounded border border-[#C9B99B] bg-[#FFFDF9] text-xs font-bold">✕ Fechar</button>
+      </div>
+      <p class="text-xs text-[#5A5246] leading-relaxed">
+        Um tropeço não apaga seus dias limpos e não te dá licença para continuar caindo hoje. Corte o efeito cascata em 3 passos práticos:
+      </p>
+      <div class="space-y-2 text-xs">
+        <label class="parchment-panel p-2.5 flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" class="w-4 h-4 accent-[#2D6A4F]" />
+          <span><strong>1. Apagar arquivos e fechar rotas:</strong> limpe abas, downloads ou arquivos enviados agora mesmo.</span>
+        </label>
+        <label class="parchment-panel p-2.5 flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" class="w-4 h-4 accent-[#2D6A4F]" />
+          <span><strong>2. Oração curta sem se esconder:</strong> fale com Deus agora (Provérbios 24:16; Mateus 14:30), sem fugir por vergonha.</span>
+        </label>
+        <label class="parchment-panel p-2.5 flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" class="w-4 h-4 accent-[#2D6A4F]" />
+          <span><strong>3. Registrar a falha logística sem auto-ataque:</strong> o que abriu a brecha (hora/local/PC) e qual trava vai fechar?</span>
+        </label>
+      </div>
+      <button id="btn-post-slip-to-rpd" type="button" class="w-full py-2.5 rounded-lg bg-[#2D6A4F] text-white text-xs font-bold hover:bg-[#23533D] transition">
+        ✍ Ir para o RPD Rápido (Registrar Falha Logística)
+      </button>
+    </div>
+  </div>
+
+  <script src="./js/olho-focado-toolkit.js"></script>
+
   <script>
     (function initOlhoFocadoPWA() {
       // 1. Modo Foco em Hábitos (persisted independently so backups stay 100% compatible)
@@ -4999,10 +5302,10 @@
               const tabBtn = document.querySelector('[data-tab="tab-surfing"]');
               if (tabBtn) tabBtn.click();
               if (target === 'rpd') {
-                const rpdBtn = document.querySelector('[data-subtab="subtab-rpd"]');
+                const rpdBtn = document.querySelector('[data-subtab="sub-rpd"]');
                 if (rpdBtn) rpdBtn.click();
               } else if (target === 'prayer') {
-                const prBtn = document.querySelector('[data-subtab="subtab-prayer"]');
+                const prBtn = document.querySelector('[data-subtab="sub-espiritual"]');
                 if (prBtn) prBtn.click();
               }
             } else if (target === 'ciclo90') {

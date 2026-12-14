@@ -1,12 +1,13 @@
 /* Olho Focado PWA Service Worker — v4.0 (Offline-First GitHub Pages) */
-const CACHE_STATIC = 'olho-focado-static-v4.0';
-const CACHE_FONTS = 'olho-focado-fonts-v4.0';
+const CACHE_STATIC = 'olho-focado-static-v4.1';
+const CACHE_FONTS = 'olho-focado-fonts-v4.1';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './vendor/tailwindcss.js',
+  './js/olho-focado-toolkit.js',
   './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
