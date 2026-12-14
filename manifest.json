@@ -1,0 +1,76 @@
+{
+  "name": "Olho Focado — Guardião de Sabedoria e Hábitos",
+  "short_name": "Olho Focado",
+  "description": "Aplicativo PWA 100% offline de Urge Surfing, RPD Clássico, Diário HALT, Oração & Jejum e Ciclo Bíblico de 90 Dias.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "lang": "pt-BR",
+  "categories": [
+    "lifestyle",
+    "health",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Iniciar Urge Surfing",
+      "short_name": "Surfing",
+      "description": "Abrir cronômetro de Surfing (3 a 15 min)",
+      "url": "./?tab=surfing",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Novo RPD Clássico",
+      "short_name": "RPD",
+      "description": "Registrar pensamento automático e resposta racional",
+      "url": "./?tab=rpd",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Oração & Jejum",
+      "short_name": "Oração",
+      "description": "Abrir painel de oração diária e jejum semanal",
+      "url": "./?tab=prayer",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
