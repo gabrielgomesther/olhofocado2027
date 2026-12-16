@@ -723,8 +723,16 @@
     const btnFlashPrayer = document.getElementById('btn-sos-flash-prayer');
     const boxFlashPrayer = document.getElementById('sos-flash-prayer-box');
     if (btnFlashPrayer && boxFlashPrayer) {
+      btnFlashPrayer.setAttribute('aria-expanded', 'false');
       btnFlashPrayer.addEventListener('click', function () {
-        boxFlashPrayer.classList.toggle('hidden');
+        const willShow = boxFlashPrayer.classList.contains('hidden');
+        boxFlashPrayer.classList.toggle('hidden', !willShow);
+        btnFlashPrayer.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+        btnFlashPrayer.textContent = willShow ? '🙏 Ocultar oração' : '🙏 Oração Relâmpago (5s)';
+        if (willShow) {
+          boxFlashPrayer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          toast('Oração de 5 segundos na tela. Leia devagar, uma vez.', '🙏');
+        }
       });
     }
 
@@ -745,8 +753,16 @@
     if (btnSosSurf) {
       btnSosSurf.addEventListener('click', function () {
         if (sosModal) sosModal.classList.add('hidden');
-        const tabBtn = document.querySelector('[data-tab="tab-surfing"]');
-        if (tabBtn) tabBtn.click();
+        if (typeof window.startQuickSurfing === 'function') {
+          window.startQuickSurfing(3);
+        } else {
+          const tabBtn = document.querySelector('[data-tab="tab-surfing"]');
+          if (tabBtn) tabBtn.click();
+          const sel = document.getElementById('select-surfing-duration');
+          if (sel) { sel.value = '3'; sel.dispatchEvent(new Event('change')); }
+          const startBtn = document.getElementById('btn-surfing-start');
+          if (startBtn) startBtn.click();
+        }
       });
     }
     const btnSosWaveWon = document.getElementById('btn-sos-wave-won');
@@ -771,13 +787,7 @@
     if (btnCloseSlip && slipModal) {
       btnCloseSlip.addEventListener('click', function () { slipModal.classList.add('hidden'); });
     }
-    // Offer Post-Slip modal softly after marking lost
-    const btnLost = document.getElementById('btn-mark-lost');
-    if (btnLost && slipModal) {
-      btnLost.addEventListener('click', function () {
-        setTimeout(function () { slipModal.classList.remove('hidden'); }, 350);
-      });
-    }
+    // Pós-Tropeço após recaída é aberto pelo registro principal, só depois da confirmação.
     if (btnSlipToRpd) {
       btnSlipToRpd.addEventListener('click', function () {
         if (slipModal) slipModal.classList.add('hidden');

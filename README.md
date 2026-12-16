@@ -1,14 +1,16 @@
-# Olho Focado — Web PWA (v4.1 · Offline & GitHub Pages)
+# Olho Focado — Web PWA (v4.3 · Offline & GitHub Pages)
 
 Versão completa para Web, **instalável como aplicativo (PWA)** em Android, iPhone/iPad, Windows, macOS e Linux, com funcionamento **100% offline** (inclusive o motor de estilos em `./vendor/tailwindcss.js` e o Service Worker em `./sw.js`).
 
 ## O que esta versão inclui
 
-- **100% Offline (Service Worker v4.1):** após o primeiro acesso, tudo funciona sem internet (Modo Avião incluído).
+- **100% Offline (Service Worker v4.3):** após o primeiro acesso, tudo funciona sem internet (Modo Avião incluído).
 - **Compatível com seus backups `.json`:** importe diretamente o backup exportado do app Android em **Ajustes → Restaurar Backup Externo (.json)** sem perder nenhum dia, RPD, nota ou marco.
 - **Modo Foco em Hábitos (Sem Pressão de Sequências):** opção em **Ajustes** (ou no topo da tela inicial) para ocultar contadores de derrotas/sequências e focar apenas na construção de hábitos positivos do dia.
 - **Urge Surfing com Modo Mínimo (3 min):** além dos ciclos de 10, 12 e 15 minutos, inclui a opção rápida de 3 minutos para dias de cansaço.
 - **RPD Clássico (5 passos), Diário HALT, Oração Diária, Jejum Semanal (24h), Ciclo Bíblico de 90 Dias, Player de Áudios Offline e Cofre de Backups.**
+- **Velocidade em crise (v4.3):** SOS direto ao Surfing de 3 minutos, botão “Estou entediado” com desmonte + RPD pré-preenchido, alerta preventivo da janela do tédio no fim da tarde (15:15 e 17:30, editável; dispara com o app aberto) e rotina mínima de 2 minutos no Modo Baixo Ânimo.
+- **Crédito honesto (v4.3):** Surfing parcial registra os minutos reais sem punir o dia; Verde Pleno pede 3+ minutos de Surfing + RPD + Diário. Registrar recaída pede confirmação e oferece Desfazer.
 
 ## Como publicar no GitHub Pages (passo a passo)
 

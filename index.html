@@ -633,6 +633,10 @@
               <span>✕ Dia Perdido (Registrar Recaída)</span>
               <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">Não zera total</span>
             </button>
+            <div id="relapse-undo-box" class="hidden rounded-lg bg-[#FFF8E7] border border-[#D99B26] p-2.5 text-[11px] text-[#231F1A] flex items-center justify-between gap-2" role="status">
+              <span>Recaída registrada. Toque errado?</span>
+              <button id="btn-undo-relapse" type="button" class="shrink-0 px-2.5 py-1 rounded bg-[#231F1A] text-[#FAF6EE] font-bold">Desfazer</button>
+            </div>
 
             <!-- Toolkit v4.1: Ondas Vencidas, Zero Olhadas, Modo Baixo Ânimo & SOS/Pós-Tropeço -->
             <div class="parchment-panel p-2.5 space-y-2 border border-[#C9B99B] text-xs">
@@ -656,6 +660,36 @@
                 <input id="chk-low-mood-mode" type="checkbox" class="w-4 h-4 accent-[#7A5C32] rounded" />
               </label>
               <p id="low-mood-status-hint" class="text-[10px] text-[#5A5246] leading-snug"></p>
+
+              <div class="grid grid-cols-2 gap-1.5 pt-1">
+                <button id="btn-bored-now" type="button" class="py-2 px-2 rounded bg-[#D99B26] text-[#231F1A] text-[11px] font-bold hover:bg-[#C3881B] transition">
+                  🥱 Estou entediado
+                </button>
+                <button id="btn-low-mood-routine" type="button" class="py-2 px-2 rounded border border-[#7A5C32] bg-[#FFFDF9] text-[#7A5246] text-[11px] font-bold hover:bg-[#EFE9DC] transition">
+                  🌙 Rotina mínima (2 min)
+                </button>
+              </div>
+
+              <div id="bored-now-box" class="hidden rounded-lg bg-[#FFF8E7] border border-[#D99B26] p-2.5 space-y-2 text-[11px] leading-relaxed">
+                <p><strong>Desmonte do tédio:</strong> tédio não é fome de pornografia — é o cérebro pedindo estímulo fácil porque a tarefa acabou. Isso é a Voz do Vício, não você. Zero olhadas: levante, água, mude de ambiente por 60 segundos.</p>
+                <p class="italic">“Desvia os meus olhos de coisas sem valor.” — Salmo 119:37</p>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button id="btn-bored-surf-3" type="button" class="py-1.5 px-2 rounded bg-[#1E4E8C] text-white font-bold">🌊 Surfar 3 minutos</button>
+                  <button id="btn-bored-open-rpd" type="button" class="py-1.5 px-2 rounded bg-[#231F1A] text-[#FAF6EE] font-bold">🧠 Abrir RPD preenchido</button>
+                </div>
+              </div>
+
+              <div id="low-mood-routine-box" class="hidden rounded-lg bg-[#EAF3EE] border border-[#5E8C72] p-2.5 space-y-2 text-[11px] leading-relaxed">
+                <p><strong>Rotina mínima de 2 minutos</strong> — para dias sem ânimo. Sem vergonha, sem meta grande:</p>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="low-routine-step w-4 h-4 accent-[#2D6A4F]" /> <span>1. Levantar e beber água (30s)</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="low-routine-step w-4 h-4 accent-[#2D6A4F]" /> <span>2. Oração curta: “Jeová, segura minhas mãos agora.” (Salmo 119:37)</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="low-routine-step w-4 h-4 accent-[#2D6A4F]" /> <span>3. Prática de 1 minuto de respiração</span></label>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button id="btn-low-routine-surf-1" type="button" class="py-1.5 px-2 rounded bg-[#1E4E8C] text-white font-bold">▶ Prática de 1 minuto</button>
+                  <button id="btn-low-routine-complete" type="button" class="py-1.5 px-2 rounded bg-[#2D6A4F] text-white font-bold">✓ Concluir rotina mínima</button>
+                </div>
+                <p class="text-[#5A5246]">Conta como prática parcial e não pune o dia. Verde Pleno continua pedindo Surfing (3+ min) + RPD + Diário.</p>
+              </div>
 
               <div class="grid grid-cols-2 gap-1.5 pt-1">
                 <button id="btn-open-sos-home" type="button" class="py-1.5 px-2 rounded bg-[#B83B2A] text-white text-[11px] font-bold hover:bg-[#962D1F] transition">
@@ -782,7 +816,7 @@
               <h2 class="font-serif-noble text-2xl font-bold text-[#231F1A] leading-none">
                 Prática Obrigatória Diária (Verde Pleno)
               </h2>
-              <span class="text-[11px] text-[#5A5246]">Conclua os 3 pilares hoje: Surfing (10-15m) + RPD Clássico + Diário</span>
+              <span class="text-[11px] text-[#5A5246]">Conclua os 3 pilares hoje: Surfing (3+ min) + RPD Clássico + Diário</span>
             </div>
           </div>
 
@@ -857,6 +891,7 @@
               <div class="flex items-center justify-center gap-2">
                 <label for="select-surfing-duration" class="text-xs font-semibold text-[#5A5246]">Ciclo:</label>
                 <select id="select-surfing-duration" class="text-xs font-bold bg-[#FFFDF9] border border-[#C9B99B] rounded px-2 py-1 text-[#231F1A]">
+                  <option value="1">1 Minuto (Rotina Mínima)</option>
                   <option value="3">3 Minutos (Modo Mínimo)</option>
                   <option value="10">10 Minutos</option>
                   <option value="12" selected>12 Minutos</option>
@@ -1334,6 +1369,7 @@
               🔔 Testar Alerta
             </button>
           </div>
+          <p class="text-[11px] text-[#5A5246] leading-snug">Os lembretes disparam com o app aberto (notificação do aparelho se você permitir, senão aviso na tela). Inclui a <strong>janela do tédio no fim da tarde</strong> — ajuste os horários como quiser.</p>
           <div id="notifications-categories-list" class="space-y-2.5"></div>
         </div>
 
@@ -1577,7 +1613,7 @@
               A) Apenas marcar Dia Vencido na tela inicial.
             </button>
             <button type="button" data-quiz="correct" class="quiz-opt-btn w-full text-left p-2 rounded border border-[#E2D9C5] bg-[#FFFDF9] text-[#231F1A] hover:bg-[#F3EDE0]">
-              B) Concluir pelo menos 1 ciclo de Surfing (10-15m), 1 RPD completo (5 linhas) e 1 entrada no Diário.
+              B) Concluir Surfing (3+ min), 1 RPD completo (5 linhas) e 1 entrada no Diário.
             </button>
             <button type="button" data-quiz="wrong2" class="quiz-opt-btn w-full text-left p-2 rounded border border-[#E2D9C5] bg-[#FFFDF9] text-[#231F1A] hover:bg-[#F3EDE0]">
               C) Apenas assinar o compromisso sem fazer as práticas.
@@ -2040,6 +2076,14 @@
       return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
     }
 
+    function isValidISODate(isoStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(isoStr || '')) return false;
+      const p = isoStr.split('-').map(function(n) { return parseInt(n, 10); });
+      if (p[0] < 2020 || p[0] > 2100 || p[1] < 1 || p[1] > 12 || p[2] < 1 || p[2] > 31) return false;
+      const d = new Date(p[0], p[1] - 1, p[2]);
+      return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && d.getDate() === p[2];
+    }
+
     function formatDisplayDate(isoStr) {
       const parts = (isoStr || '').split('-');
       if (parts.length !== 3) return isoStr;
@@ -2158,6 +2202,61 @@
       };
     }
 
+    function ensureAfternoonAlertCategory() {
+      if (!Array.isArray(appState.notifications)) appState.notifications = [];
+      const exists = appState.notifications.some(function(c) { return c && c.id === 'janela_tarde'; });
+      if (!exists && !appState.afternoonAlertMigrated) {
+        appState.notifications.push({
+          id: 'janela_tarde',
+          title: 'Janela do Tédio — Fim de Tarde',
+          desc: 'Levante, beba água, zero olhadas e surfe 3 minutos antes que o tédio vire fissura.',
+          times: ['15:15', '17:30']
+        });
+      }
+      appState.afternoonAlertMigrated = true;
+    }
+
+    let reminderSchedulerStarted = false;
+    function startReminderScheduler() {
+      if (reminderSchedulerStarted) return;
+      reminderSchedulerStarted = true;
+      const FIRED_KEY = 'olho_focado_reminders_fired_v1';
+      function checkReminders() {
+        try {
+          const now = new Date();
+          const todayIso = formatDateISO(now);
+          const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+          let fired = {};
+          try { fired = JSON.parse(localStorage.getItem(FIRED_KEY) || '{}') || {}; } catch (e) { fired = {}; }
+          Object.keys(fired).forEach(function(k) { if (k !== todayIso) delete fired[k]; });
+          if (!Array.isArray(fired[todayIso])) fired[todayIso] = [];
+          let changed = false;
+          (appState.notifications || []).forEach(function(cat) {
+            (cat.times || []).forEach(function(t) {
+              const key = (cat.id || cat.title || 'lembrete') + '|' + t;
+              if (t === hhmm && fired[todayIso].indexOf(key) === -1) {
+                fired[todayIso].push(key);
+                changed = true;
+                const title = 'Olho Focado — ' + (cat.title || 'Lembrete');
+                const body = cat.desc || 'Hora da sua prática.';
+                if ('Notification' in window && Notification.permission === 'granted') {
+                  try { new Notification(title, { body: body }); } catch (e) { showToast(body, '⏰'); }
+                } else {
+                  showToast((cat.title || 'Lembrete') + ': ' + body, '⏰');
+                }
+                vibrateDevice([40, 60, 40]);
+              }
+            });
+          });
+          if (changed) {
+            try { localStorage.setItem(FIRED_KEY, JSON.stringify(fired)); } catch (e) {}
+          }
+        } catch (e) {}
+      }
+      checkReminders();
+      setInterval(checkReminders, 20000);
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2170,6 +2269,7 @@
       } catch (e) {
         appState = getDefaultState();
       }
+      ensureAfternoonAlertCategory();
       const todayCycle = getCycleInfoForDate(appState.selectedDate);
       appState.activeCycleDay = todayCycle.cycleDay;
     }
@@ -2200,7 +2300,7 @@
         if (!rec || !rec.status) return;
         if (rec.status === 'lost') r++;
         else if (rec.status === 'won') {
-          const hasSurf = (rec.surfingMinutes || 0) >= 10 || (rec.surfingSessions || 0) >= 1;
+          const hasSurf = (rec.surfingMinutes || 0) >= 3;
           const hasRpd = Boolean(rec.rpdCompleted || (rec.rpdEntries && rec.rpdEntries.length > 0));
           const hasDiary = Boolean(rec.journalCompleted || (rec.journalEntries && rec.journalEntries.length > 0));
           if (hasSurf && hasRpd && hasDiary) g++;
@@ -2277,6 +2377,7 @@
         box.classList.add('hidden');
       }, 3200);
     }
+    window.showToast = showToast;
 
     function calculateStreakAndMilestones() {
       if (!appState.unlockedMilestones || typeof appState.unlockedMilestones !== 'object') {
@@ -2387,7 +2488,7 @@
     }
 
     function isDaySurfDone(rec) {
-      return Boolean(rec && ((rec.surfingMinutes || 0) >= 10 || (rec.surfingSessions || 0) >= 1));
+      return Boolean(rec && ((rec.surfingMinutes || 0) >= 3));
     }
 
     function isDayRpdDone(rec) {
@@ -2824,9 +2925,11 @@
           const isSelected = iso === appState.selectedDate;
           const ringClass = isSelected ? 'ring-2 ring-[#231F1A] ring-offset-1' : '';
 
-          btn.className = 'h-10 rounded-md flex flex-col items-center justify-center relative transition hover:opacity-90 ' + colorClass + ' ' + ringClass;
+          btn.className = 'h-10 rounded-md flex flex-col items-center justify-center relative transition ' + (isFuture ? 'opacity-50 cursor-not-allowed ' : 'hover:opacity-90 ') + colorClass + ' ' + ringClass;
           btn.setAttribute('data-iso', iso);
-          btn.title = formatDisplayDate(iso) + ' (Dia ' + cInfo.cycleDay + '/90)';
+          btn.disabled = isFuture;
+          btn.setAttribute('aria-disabled', isFuture ? 'true' : 'false');
+          btn.title = isFuture ? formatDisplayDate(iso) + ' (dia futuro)' : formatDisplayDate(iso) + ' (Dia ' + cInfo.cycleDay + '/90)';
 
           const dayNumSpan = document.createElement('span');
           dayNumSpan.className = 'text-xs font-bold leading-none';
@@ -2840,12 +2943,14 @@
           if (rec && isDaySurfDone(rec)) badges += '🌊';
           if (rec && isDayRpdDone(rec)) badges += '🧠';
           if (rec && isDayDiaryDone(rec)) badges += '📓';
-          metaSpan.textContent = badges || (iso === todayIso ? 'Hoje' : ('D' + cInfo.cycleDay));
+          metaSpan.textContent = isFuture ? '—' : (badges || (iso === todayIso ? 'Hoje' : ('D' + cInfo.cycleDay)));
           btn.appendChild(metaSpan);
 
-          btn.addEventListener('click', function() {
-            openDayInspector(iso);
-          });
+          if (!isFuture) {
+            btn.addEventListener('click', function() {
+              openDayInspector(iso);
+            });
+          }
 
           rowDiv.appendChild(btn);
         }
@@ -3036,8 +3141,20 @@
     function recordCompletedSurfingSession(minutesDone) {
       const targetIso = appState.selectedDate || formatDateISO(new Date());
       const rec = ensureDayRecord(targetIso);
-      rec.surfingSessions = (rec.surfingSessions || 0) + 1;
-      rec.surfingMinutes = (rec.surfingMinutes || 0) + (minutesDone || surfingTotalSelectedMinutes);
+      const mins = Math.max(0, Math.round((Number(minutesDone) || 0) * 10) / 10);
+      if (mins <= 0) {
+        showToast('Nenhum minuto surfado ainda — inicie o cronômetro primeiro.', '🌊');
+        return;
+      }
+      const wasSurfDone = isDaySurfDone(rec);
+      rec.surfingMinutes = Math.round(((rec.surfingMinutes || 0) + mins) * 10) / 10;
+      if (mins >= 3) {
+        rec.surfingSessions = (rec.surfingSessions || 0) + 1;
+      } else {
+        rec.surfingPartialSessions = (rec.surfingPartialSessions || 0) + 1;
+        rec.surfingPartialMinutes = Math.round(((rec.surfingPartialMinutes || 0) + mins) * 10) / 10;
+      }
+      const isPartialOnly = !isDaySurfDone(rec);
       const tBeforeEl = document.getElementById('select-tension-before');
       const tAfterEl = document.getElementById('select-tension-after');
       if (tBeforeEl) rec.tensionBefore = parseInt(tBeforeEl.value, 10) || 0;
@@ -3047,12 +3164,15 @@
       vibrateDevice([40, 60, 40]);
       resetFocusToToday();
       lastRenderedSignatureIso = null;
-      saveState('Surfing (' + minutesDone + ' min)');
+      saveState('Surfing (' + mins + ' min)');
       renderMetricsAndHome();
       renderHeatmapGrid();
 
       const todayRec = ensureDayRecord(appState.selectedDate);
-      if (!isDayRpdDone(todayRec)) {
+      if (isPartialOnly) {
+        const faltam = Math.max(0, Math.round((3 - (rec.surfingMinutes || 0)) * 10) / 10);
+        showToast('Prática parcial registrada (' + mins + ' min). Faltam ' + faltam + ' min para o Surfing do Verde Pleno — sem punição, continue quando puder.', '🌊');
+      } else if (!isDayRpdDone(todayRec)) {
         activatePracticeSubtab('sub-rpd');
         showToast('Surfing concluído! Passo 2 do fluxo: preencha o RPD.', '🧠');
       } else if (!isDayDiaryDone(todayRec)) {
@@ -3103,6 +3223,20 @@
       document.getElementById('breath-phase-label').textContent = 'Pronto';
       document.getElementById('breath-count-label').textContent = '4s';
     }
+
+    function startQuickSurfing(minutes) {
+      const tabBtn = document.querySelector('[data-tab="tab-surfing"]');
+      if (tabBtn) tabBtn.click();
+      activatePracticeSubtab('sub-surf');
+      const sel = document.getElementById('select-surfing-duration');
+      if (sel) sel.value = String(minutes);
+      resetSurfingTimer();
+      startSurfingTimer();
+      const panel = document.getElementById('sub-surf');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Surfing de ' + minutes + ' min iniciado. Respire com o círculo — a onda sobe e desce.', '🌊');
+    }
+    window.startQuickSurfing = startQuickSurfing;
 
     // =========================================================================
     // CICLO DE 90 DIAS (VINCULADO AOS DIAS DO CALENDÁRIO)
@@ -3155,6 +3289,7 @@
     // NOTIFICAÇÕES & WIDGET
     // =========================================================================
     function renderNotificationsManager() {
+      ensureAfternoonAlertCategory();
       const container = document.getElementById('notifications-categories-list');
       if (!container) return;
       container.innerHTML = '';
@@ -3422,22 +3557,22 @@
       const grid = document.getElementById('widget-pure-grid');
       const box = document.getElementById('widget-preview-box');
       const label = document.getElementById('widget-size-label');
-      if (!grid || !box || !label) return;
+      if (!grid || !box) return;
       grid.innerHTML = '';
 
       let weeks = 8;
       if (currentWidgetSize === 'small') {
         weeks = 4;
         box.style.maxWidth = '165px';
-        label.textContent = 'Compacto (2×2)';
+        if (label) label.textContent = 'Compacto (2×2)';
       } else if (currentWidgetSize === 'medium') {
         weeks = 8;
         box.style.maxWidth = '270px';
-        label.textContent = 'Médio (4×3)';
+        if (label) label.textContent = 'Médio (4×3)';
       } else {
         weeks = 14;
         box.style.maxWidth = '370px';
-        label.textContent = 'Tela Cheia (5×6)';
+        if (label) label.textContent = 'Tela Cheia (5×6)';
       }
 
       const today = new Date();
@@ -3481,7 +3616,7 @@
 
           cell.className = 'aspect-square rounded-[4px] flex items-center justify-center text-[10px] font-bold leading-none select-none ' + bg;
           cell.textContent = String(cDate.getDate());
-          cell.title = formatDisplayDate(iso);
+          cell.title = formatDisplayDate(iso) + (iso > todayIso ? ' (dia futuro)' : '');
           grid.appendChild(cell);
         }
       }
@@ -3750,6 +3885,7 @@
         const tid = b.getAttribute('data-tab');
         const isSurfing = tid === 'tab-surfing';
         const isActive = tid === activeTabId;
+        if (isActive) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
         if (isSurfing) {
           b.className = isActive
             ? 'nav-tab-btn flex flex-col items-center justify-center py-1 px-1 rounded-xl bg-[#1E4E8C] text-white font-bold shadow transition'
@@ -3816,6 +3952,69 @@
         const surfTabBtn = document.querySelector('[data-tab="tab-surfing"]');
         if (surfTabBtn) surfTabBtn.click();
       });
+
+      // Estou entediado: desmonte + RPD de tédio pré-preenchido
+      function fillBoredomRpd() {
+        const preset = {
+          situacao: 'Tarde ociosa diante da tela, perto do fim do expediente, sem tarefa interessante.',
+          pensamentos: '“Não há nada para fazer; só uma olhada rápida para passar o tempo e ter um alívio.”',
+          emocoes: 'Tédio 80%, ociosidade, busca de estímulo',
+          resposta: 'Tédio não é fome de pornografia, é o cérebro pedindo estímulo fácil. Zero olhadas: levanto, bebo água, mudo de ambiente e surfo 3 minutos (Salmo 119:37).',
+          resultado: ''
+        };
+        const map = { situacao: 'rpd-situacao', pensamentos: 'rpd-pensamentos', emocoes: 'rpd-emocoes', resposta: 'rpd-resposta', resultado: 'rpd-resultado' };
+        Object.keys(map).forEach(function(k) {
+          const el = document.getElementById(map[k]);
+          if (el && preset[k]) el.value = preset[k];
+        });
+        const rec = ensureDayRecord(appState.selectedDate);
+        rec.rpdDraft = Object.assign({}, rec.rpdDraft || {}, preset);
+        saveState();
+      }
+      const btnBored = document.getElementById('btn-bored-now');
+      if (btnBored) {
+        btnBored.addEventListener('click', function() {
+          const box = document.getElementById('bored-now-box');
+          if (box) box.classList.toggle('hidden');
+          fillBoredomRpd();
+          showToast('RPD de tédio pré-preenchido. Primeiro: levante e beba água.', '🥱');
+        });
+      }
+      const btnBoredSurf = document.getElementById('btn-bored-surf-3');
+      if (btnBoredSurf) btnBoredSurf.addEventListener('click', function() { startQuickSurfing(3); });
+      const btnBoredRpd = document.getElementById('btn-bored-open-rpd');
+      if (btnBoredRpd) {
+        btnBoredRpd.addEventListener('click', function() {
+          fillBoredomRpd();
+          const tabBtn = document.querySelector('[data-tab="tab-surfing"]');
+          if (tabBtn) tabBtn.click();
+          activatePracticeSubtab('sub-rpd');
+          showToast('Revise o RPD, complete o resultado depois da onda e salve.', '🧠');
+        });
+      }
+
+      // Rotina mínima de 2 minutos (Modo Baixo Ânimo)
+      const btnRoutine = document.getElementById('btn-low-mood-routine');
+      if (btnRoutine) {
+        btnRoutine.addEventListener('click', function() {
+          const box = document.getElementById('low-mood-routine-box');
+          if (box) box.classList.toggle('hidden');
+        });
+      }
+      const btnRoutineSurf = document.getElementById('btn-low-routine-surf-1');
+      if (btnRoutineSurf) btnRoutineSurf.addEventListener('click', function() { startQuickSurfing(1); });
+      const btnRoutineComplete = document.getElementById('btn-low-routine-complete');
+      if (btnRoutineComplete) {
+        btnRoutineComplete.addEventListener('click', function() {
+          const rec = ensureDayRecord(appState.selectedDate);
+          rec.lowMoodRoutineCompleted = true;
+          rec.partialPractice = true;
+          saveState('Rotina mínima de 2 minutos');
+          renderMetricsAndHome();
+          renderHeatmapGrid();
+          showToast('Rotina mínima registrada como prática parcial. Hoje o mínimo já é vitória — sem punição.', '🌙');
+        });
+      }
 
       document.getElementById('btn-go-surfing-from-warning').addEventListener('click', function() {
         const surfTabBtn = document.querySelector('[data-tab="tab-surfing"]');
@@ -3901,14 +4100,20 @@
 
       // Configurar data de início do Ciclo de 90 Dias
       document.getElementById('input-cycle-start-date').addEventListener('change', function(e) {
-        if (e.target.value) {
-          appState.cycleStartDate = e.target.value;
+        const val = e.target.value;
+        if (!val || !isValidISODate(val) || val > formatDateISO(new Date())) {
+          showToast('Data de início inválida ou futura — mantive ' + formatDisplayDate(appState.cycleStartDate) + '.', '📅');
+          e.target.value = appState.cycleStartDate;
+          return;
+        }
+        if (val) {
+          appState.cycleStartDate = val;
           resetFocusToToday();
           saveState('Ajuste do Início do Ciclo de 90 Dias');
           renderMetricsAndHome();
           renderHeatmapGrid();
           renderCycle90List('');
-          showToast('Ciclo de 90 dias vinculado a ' + formatDisplayDate(e.target.value), '📖');
+          showToast('Ciclo de 90 dias vinculado a ' + formatDisplayDate(val), '📖');
         }
       });
 
@@ -4036,13 +4241,18 @@
 
       // Mudança manual da data
       document.getElementById('input-target-date').addEventListener('change', function(e) {
-        if (e.target.value) {
-          appState.selectedDate = e.target.value;
-          appState.activeCycleDay = getCycleInfoForDate(e.target.value).cycleDay;
-          lastRenderedSignatureIso = null;
-          renderMetricsAndHome();
-          renderHeatmapGrid();
+        const val = e.target.value;
+        const todayIso = formatDateISO(new Date());
+        if (!val || !isValidISODate(val) || val > todayIso) {
+          showToast('Data inválida ou futura — mantive ' + formatDisplayDate(appState.selectedDate) + '.', '📅');
+          e.target.value = appState.selectedDate;
+          return;
         }
+        appState.selectedDate = val;
+        appState.activeCycleDay = getCycleInfoForDate(val).cycleDay;
+        lastRenderedSignatureIso = null;
+        renderMetricsAndHome();
+        renderHeatmapGrid();
       });
 
       // Dia Vencido e Dia Perdido
@@ -4064,9 +4274,16 @@
         }
       });
 
+      let lastRelapseUndo = null;
+      let relapseUndoTimer = null;
       document.getElementById('btn-mark-lost').addEventListener('click', function() {
         const targetDay = appState.selectedDate;
         const rec = ensureDayRecord(targetDay);
+        if (!window.confirm('Registrar recaída em ' + formatDisplayDate(targetDay) + '? Seu patrimônio de dias limpos não zera.')) {
+          showToast('Nada registrado. Respire — você continua no controle.', '🛡');
+          return;
+        }
+        lastRelapseUndo = { iso: targetDay, previousStatus: rec.status || null };
         rec.status = 'lost';
         resetFocusToToday();
         lastRenderedSignatureIso = null;
@@ -4074,7 +4291,38 @@
         renderMetricsAndHome();
         renderHeatmapGrid();
         showToast('Registrado. Seu total de dias limpos continua intacto.', '🌊');
+        const undoBox = document.getElementById('relapse-undo-box');
+        if (undoBox) {
+          undoBox.classList.remove('hidden');
+          if (relapseUndoTimer) clearTimeout(relapseUndoTimer);
+          relapseUndoTimer = setTimeout(function() {
+            undoBox.classList.add('hidden');
+            lastRelapseUndo = null;
+          }, 20000);
+        }
+        const slipModal = document.getElementById('tk-post-slip-modal');
+        if (slipModal) setTimeout(function() { slipModal.classList.remove('hidden'); }, 350);
       });
+      const btnUndoRelapse = document.getElementById('btn-undo-relapse');
+      if (btnUndoRelapse) {
+        btnUndoRelapse.addEventListener('click', function() {
+          if (!lastRelapseUndo) return;
+          const rec = ensureDayRecord(lastRelapseUndo.iso);
+          rec.status = lastRelapseUndo.previousStatus;
+          lastRelapseUndo = null;
+          if (relapseUndoTimer) clearTimeout(relapseUndoTimer);
+          const undoBox = document.getElementById('relapse-undo-box');
+          if (undoBox) undoBox.classList.add('hidden');
+          const slipModal = document.getElementById('tk-post-slip-modal');
+          if (slipModal) slipModal.classList.add('hidden');
+          resetFocusToToday();
+          lastRenderedSignatureIso = null;
+          saveState('Desfeito registro de recaída');
+          renderMetricsAndHome();
+          renderHeatmapGrid();
+          showToast('Registro desfeito. Nada foi perdido.', '↺');
+        });
+      }
 
       const chartRangeSel = document.getElementById('select-chart-range');
       if (chartRangeSel) {
@@ -4200,7 +4448,7 @@
         if (!inspectedIsoDate) return;
         const rec = ensureDayRecord(inspectedIsoDate);
         rec.status = 'won';
-        if ((rec.surfingMinutes || 0) < 10) rec.surfingMinutes = 12;
+        if ((rec.surfingMinutes || 0) < 3) rec.surfingMinutes = 3;
         if ((rec.surfingSessions || 0) < 1) rec.surfingSessions = 1;
         rec.rpdCompleted = true;
         rec.journalCompleted = true;
@@ -4216,8 +4464,6 @@
         if (!inspectedIsoDate) return;
         const rec = ensureDayRecord(inspectedIsoDate);
         rec.status = 'won';
-        rec.surfingMinutes = 0;
-        rec.surfingSessions = 0;
         rec.rpdCompleted = false;
         resetFocusToToday();
         lastRenderedSignatureIso = null;
@@ -4270,9 +4516,21 @@
       document.getElementById('btn-surfing-pause').addEventListener('click', pauseSurfingTimer);
       document.getElementById('btn-surfing-reset').addEventListener('click', resetSurfingTimer);
       document.getElementById('btn-complete-surfing-now').addEventListener('click', function() {
-        const sel = document.getElementById('select-surfing-duration');
-        const mins = sel ? parseInt(sel.value, 10) : 12;
-        recordCompletedSurfingSession(mins);
+        const totalSeconds = surfingTotalSelectedMinutes * 60;
+        const elapsedSeconds = Math.max(0, totalSeconds - surfingSecondsLeft);
+        if (elapsedSeconds <= 0) {
+          if (!window.confirm('O cronômetro não foi iniciado. Você fez o ciclo completo fora do app e quer registrar ' + surfingTotalSelectedMinutes + ' min manualmente?')) {
+            showToast('Nada registrado. Inicie o Surfing quando estiver pronto.', '🌊');
+            return;
+          }
+          recordCompletedSurfingSession(surfingTotalSelectedMinutes);
+          resetSurfingTimer();
+          return;
+        }
+        pauseSurfingTimer();
+        const elapsedMinutes = Math.round((elapsedSeconds / 60) * 10) / 10;
+        recordCompletedSurfingSession(elapsedMinutes);
+        resetSurfingTimer();
       });
 
       document.getElementById('search-verse-input').addEventListener('input', function(e) {
@@ -4515,10 +4773,13 @@
           fb.classList.remove('hidden');
           if (ans === 'correct') {
             fb.className = 'p-2.5 rounded text-xs bg-[#E6F2EC] border border-[#2D6A4F] text-[#231F1A]';
-            fb.innerHTML = '<strong>✓ Correto!</strong> Soma nos dias limpos em Verde Suave, passando a Verde Pleno com o Surfing.';
+            fb.innerHTML = '<strong>✓ Correto (B)!</strong> Verde Pleno = Surfing (3+ min) + RPD completo + Diário no mesmo dia vencido.';
+          } else if (ans === 'wrong1') {
+            fb.className = 'p-2.5 rounded text-xs bg-[#FCF4E1] border border-[#D99B26] text-[#231F1A]';
+            fb.innerHTML = '<strong>A não basta:</strong> só marcar Dia Vencido dá Verde Suave. Para Verde Pleno faltam Surfing (3+ min) + RPD + Diário.';
           } else {
             fb.className = 'p-2.5 rounded text-xs bg-[#FCF4E1] border border-[#D99B26] text-[#231F1A]';
-            fb.innerHTML = '<strong>Tente a B:</strong> O dia vencido sem Surfing fica em Verde Suave.';
+            fb.innerHTML = '<strong>C não basta:</strong> assinar o compromisso ajuda, mas Verde Pleno pede as 3 práticas — Surfing (3+ min) + RPD + Diário.';
           }
         });
       });
@@ -4962,6 +5223,8 @@
       window.renderSpiritualPracticeUI();
 
       updateBottomNavHighlight('tab-home');
+      ensureAfternoonAlertCategory();
+      startReminderScheduler();
       renderMetricsAndHome();
       renderHeatmapGrid();
       renderCycle90List('');
@@ -5043,7 +5306,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
         <button id="btn-sos-go-surfing" type="button" class="py-2.5 px-3 rounded-lg bg-[#1E4E8C] text-white text-xs font-bold hover:bg-[#163B6B] transition">
-          🌊 Ir Surfar a Onda Agora (10–15 min)
+          🌊 Surfar 3 minutos agora
         </button>
         <button id="btn-sos-wave-won" type="button" class="py-2.5 px-3 rounded-lg bg-[#2D6A4F] text-white text-xs font-bold hover:bg-[#23533D] transition">
           🏆 Onda Passou — Registrar +1 Onda Vencida
@@ -5799,7 +6062,7 @@
         monsterResp.classList.remove('hidden');
         if (m === 'small') {
           monsterResp.textContent =
-            '🌊 Monstro Pequeno (Desconforto Físico): É só a onda química pedindo estímulo. Não precisa discutir com ela — surfe 10 minutos sem obedecer que ela desce sozinha.';
+            '🌊 Monstro Pequeno (Desconforto Físico): É só a onda química pedindo estímulo. Não precisa discutir com ela — surfe 3 minutos sem obedecer que ela desce sozinha.';
         } else {
           monsterResp.textContent =
             '🧠 Monstro Grande (Lavagem Cerebral): É a mentira dizendo que você vai "perder algo bom". Olhe para a Tabela Cap. 10: a pornografia entrega zero vantagem real.';
@@ -5811,8 +6074,16 @@
     const btnFlashPrayer = document.getElementById('btn-sos-flash-prayer');
     const boxFlashPrayer = document.getElementById('sos-flash-prayer-box');
     if (btnFlashPrayer && boxFlashPrayer) {
+      btnFlashPrayer.setAttribute('aria-expanded', 'false');
       btnFlashPrayer.addEventListener('click', function () {
-        boxFlashPrayer.classList.toggle('hidden');
+        const willShow = boxFlashPrayer.classList.contains('hidden');
+        boxFlashPrayer.classList.toggle('hidden', !willShow);
+        btnFlashPrayer.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+        btnFlashPrayer.textContent = willShow ? '🙏 Ocultar oração' : '🙏 Oração Relâmpago (5s)';
+        if (willShow) {
+          boxFlashPrayer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          toast('Oração de 5 segundos na tela. Leia devagar, uma vez.', '🙏');
+        }
       });
     }
 
@@ -5833,8 +6104,16 @@
     if (btnSosSurf) {
       btnSosSurf.addEventListener('click', function () {
         if (sosModal) sosModal.classList.add('hidden');
-        const tabBtn = document.querySelector('[data-tab="tab-surfing"]');
-        if (tabBtn) tabBtn.click();
+        if (typeof window.startQuickSurfing === 'function') {
+          window.startQuickSurfing(3);
+        } else {
+          const tabBtn = document.querySelector('[data-tab="tab-surfing"]');
+          if (tabBtn) tabBtn.click();
+          const sel = document.getElementById('select-surfing-duration');
+          if (sel) { sel.value = '3'; sel.dispatchEvent(new Event('change')); }
+          const startBtn = document.getElementById('btn-surfing-start');
+          if (startBtn) startBtn.click();
+        }
       });
     }
     const btnSosWaveWon = document.getElementById('btn-sos-wave-won');
@@ -5859,13 +6138,7 @@
     if (btnCloseSlip && slipModal) {
       btnCloseSlip.addEventListener('click', function () { slipModal.classList.add('hidden'); });
     }
-    // Offer Post-Slip modal softly after marking lost
-    const btnLost = document.getElementById('btn-mark-lost');
-    if (btnLost && slipModal) {
-      btnLost.addEventListener('click', function () {
-        setTimeout(function () { slipModal.classList.remove('hidden'); }, 350);
-      });
-    }
+    // Pós-Tropeço após recaída é aberto pelo registro principal, só depois da confirmação.
     if (btnSlipToRpd) {
       btnSlipToRpd.addEventListener('click', function () {
         if (slipModal) slipModal.classList.add('hidden');
